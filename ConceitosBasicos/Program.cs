@@ -33,6 +33,16 @@ catch (Exception e)
 }
 */
 using ConceitosBasicos.uteis;
+using System.Security.Cryptography;
+Console.WriteLine("[1] - Somar dois numeros");
+Console.WriteLine("[2] - converter metros em milimetros");
+Console.WriteLine("[3] - Calcular aumento  de salario");
+Console.Write("Escolha a opcao ");
+int opcao = int.Parse(Console.ReadLine());
+switch(opcao)
+{
+
+}
 
 SomaDoisNumeros somaDoisNumeros = new SomaDoisNumeros();
 int resultado = somaDoisNumeros.Somar(20, 22);
@@ -40,3 +50,13 @@ Console.WriteLine(resultado);
 
 int milimetros = MetrosMilimetros.Converter(2);
 Console.WriteLine(milimetros);
+
+
+CauculaAumento CauculaAumento = new CauculaAumento();
+Console.WriteLine("informe o salario:");
+decimal salario = Convert.ToDecimal  (Console.ReadLine());
+Console.Write(" Informe o percentual de aumento:");
+float percentual= float.Parse (Console.ReadLine());
+decimal percentualAumento = calculaAumento.Calcular(salario, percentual);
+Console.WriteLine($"Para o salario{salario:c2}, o aumento de {percentual:f2} corresponde a {percentualAumento:c2}");
+Console.WriteLine($"0 novo salario com aumento sera de {salario + percentualAumento:c2}");
